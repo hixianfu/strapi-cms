@@ -1,0 +1,64 @@
+{
+  "collectionName": "components_shared_promo_banners",
+  "info": {
+    "displayName": "首页促销横幅",
+    "icon": "tag",
+    "description": "显示在网站页眉下方的促销或重点产品入口。"
+  },
+  "options": {},
+  "attributes": {
+    "enabled": {
+      "displayName": "启用横幅（enabled）",
+      "type": "boolean",
+      "default": false
+    },
+    "eyebrow": {
+      "displayName": "短标签（eyebrow）",
+      "type": "string",
+      "maxLength": 80
+    },
+    "title": {
+      "displayName": "主标题（title）",
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "description": {
+      "displayName": "补充文案（description）",
+      "type": "text",
+      "maxLength": 240
+    },
+    "actionLabel": {
+      "displayName": "按钮文案（actionLabel）",
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "linkUrl": {
+      "displayName": "自定义跳转地址（linkUrl）",
+      "type": "string",
+      "description": "填写后优先跳转到此地址；留空时根据产品分类和关键词自动生成产品筛选地址。",
+      "maxLength": 500
+    },
+    "productCategory": {
+      "displayName": "筛选产品分类（productCategory）",
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-category.product-category",
+      "description": "自定义跳转地址留空时，点击横幅会自动筛选此分类下的产品。"
+    },
+    "searchKeyword": {
+      "displayName": "产品搜索关键词（searchKeyword）",
+      "type": "string",
+      "description": "自定义跳转地址留空时，作为产品名称或简介的搜索词，可与分类同时使用。",
+      "maxLength": 120
+    },
+    "backgroundImage": {
+      "displayName": "背景图片（backgroundImage）",
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

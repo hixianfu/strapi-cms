@@ -680,6 +680,49 @@ export interface SharedProductVideo extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedPromoBanner extends Struct.ComponentSchema {
+  collectionName: 'components_shared_promo_banners';
+  info: {
+    description: '\u663E\u793A\u5728\u7F51\u7AD9\u9875\u7709\u4E0B\u65B9\u7684\u4FC3\u9500\u6216\u91CD\u70B9\u4EA7\u54C1\u5165\u53E3\u3002';
+    displayName: '\u9996\u9875\u4FC3\u9500\u6A2A\u5E45';
+    icon: 'tag';
+  };
+  attributes: {
+    actionLabel: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    backgroundImage: Schema.Attribute.Media<'images'>;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 240;
+      }>;
+    enabled: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    linkUrl: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 500;
+      }>;
+    productCategory: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-category.product-category'
+    >;
+    searchKeyword: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 160;
+      }>;
+  };
+}
+
 export interface SharedQuote extends Struct.ComponentSchema {
   collectionName: 'components_shared_quotes';
   info: {
@@ -835,6 +878,7 @@ declare module '@strapi/strapi' {
       'shared.media-gallery': SharedMediaGallery;
       'shared.navigation-item': SharedNavigationItem;
       'shared.product-video': SharedProductVideo;
+      'shared.promo-banner': SharedPromoBanner;
       'shared.quote': SharedQuote;
       'shared.rich-text': SharedRichText;
       'shared.seo': SharedSeo;

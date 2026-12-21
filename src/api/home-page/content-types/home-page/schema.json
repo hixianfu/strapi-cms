@@ -14,6 +14,12 @@
       "displayName": "介绍标题（introTitle）", "type": "string", "maxLength": 160 },
     "intro": {
       "displayName": "介绍内容（intro）", "type": "text", "maxLength": 1000 },
+    "promoBanner": {
+      "displayName": "首页促销横幅（promoBanner）",
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.promo-banner"
+    },
     "sections": {
       "displayName": "页面区块（sections）",
       "type": "dynamiczone",
