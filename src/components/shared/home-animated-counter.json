@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_shared_home_animated_counters",
+  "info": {
+    "displayName": "首页数字计数",
+    "icon": "chartBubble",
+    "description": "展示公司指标，数字进入视口时从零计数。"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "displayName": "标题",
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "description": {
+      "displayName": "说明（可填写统计口径或截至日期）",
+      "type": "text",
+      "maxLength": 240
+    },
+    "backgroundImage": {
+      "displayName": "背景图片（可选）",
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "items": {
+      "displayName": "指标（按编辑顺序展示）",
+      "type": "component",
+      "repeatable": true,
+      "required": true,
+      "component": "shared.home-counter-item",
+      "min": 1,
+      "max": 6
+    }
+  }
+}

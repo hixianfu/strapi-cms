@@ -36,7 +36,8 @@
         "shared.home-videos",
         "shared.home-faqs",
         "shared.home-feature-cards",
-        "shared.home-company-showcase"
+        "shared.home-company-showcase",
+        "shared.home-animated-counter"
       ],
       "max": 12
     },

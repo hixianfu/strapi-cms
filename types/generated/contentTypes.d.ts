@@ -1159,6 +1159,7 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
         'shared.home-faqs',
         'shared.home-feature-cards',
         'shared.home-company-showcase',
+        'shared.home-animated-counter',
       ]
     > &
       Schema.Attribute.SetMinMax<

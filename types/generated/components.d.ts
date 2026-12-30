@@ -147,6 +147,36 @@ export interface SharedHomeAdvantageItem extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedHomeAnimatedCounter extends Struct.ComponentSchema {
+  collectionName: 'components_shared_home_animated_counters';
+  info: {
+    description: '\u5C55\u793A\u516C\u53F8\u6307\u6807\uFF0C\u6570\u5B57\u8FDB\u5165\u89C6\u53E3\u65F6\u4ECE\u96F6\u8BA1\u6570\u3002';
+    displayName: '\u9996\u9875\u6570\u5B57\u8BA1\u6570';
+    icon: 'chartBubble';
+  };
+  attributes: {
+    backgroundImage: Schema.Attribute.Media<'images'>;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 240;
+      }>;
+    items: Schema.Attribute.Component<'shared.home-counter-item', true> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 6;
+          min: 1;
+        },
+        number
+      >;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+  };
+}
+
 export interface SharedHomeArticleCategoryGroup extends Struct.ComponentSchema {
   collectionName: 'components_shared_home_article_category_groups';
   info: {
@@ -266,6 +296,45 @@ export interface SharedHomeCompanyShowcase extends Struct.ComponentSchema {
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 160;
       }>;
+  };
+}
+
+export interface SharedHomeCounterItem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_home_counter_items';
+  info: {
+    displayName: '\u6570\u5B57\u6307\u6807';
+  };
+  attributes: {
+    decimalPlaces: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 2;
+          min: 0;
+        },
+        number
+      >;
+    label: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    prefix: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 12;
+      }>;
+    suffix: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 12;
+      }>;
+    value: Schema.Attribute.Decimal &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 99999999.99;
+          min: -99999999.99;
+        },
+        number
+      >;
   };
 }
 
@@ -855,11 +924,13 @@ declare module '@strapi/strapi' {
       'shared.feature-list': SharedFeatureList;
       'shared.hero-slide': SharedHeroSlide;
       'shared.home-advantage-item': SharedHomeAdvantageItem;
+      'shared.home-animated-counter': SharedHomeAnimatedCounter;
       'shared.home-article-category-group': SharedHomeArticleCategoryGroup;
       'shared.home-article-showcase': SharedHomeArticleShowcase;
       'shared.home-articles': SharedHomeArticles;
       'shared.home-cases': SharedHomeCases;
       'shared.home-company-showcase': SharedHomeCompanyShowcase;
+      'shared.home-counter-item': SharedHomeCounterItem;
       'shared.home-faqs': SharedHomeFaqs;
       'shared.home-feature-card': SharedHomeFeatureCard;
       'shared.home-feature-cards': SharedHomeFeatureCards;
